@@ -2,7 +2,7 @@ const express= require('express')
 const User = require('../../../models/userModel')
 const bcrypt = require('bcrypt')  // Added bcrypt import
 const jwt=require('jsonwebtoken')
-const { userLogin } = require('../controlers/userctrl')
+const { userLogin } = require('../auth/controler')
 const { findOne } = require('../../../models/transaction')
 
 // const userSignup = require("../controlers/userctrl")
@@ -62,19 +62,6 @@ console.log(token)
 return {user,token}
 
     },
-    createUserByAdmin:async(username,email)=>{
-        const existingUser = await User.findOne({email:email})
-         if(existingUser){
-                throw new Error("User already exists")  // Better error message
-            }
-
-              const newUser = await User.create({
-               username,
-                email,
-              
-
-            })
-
-    }
+    
 
 }

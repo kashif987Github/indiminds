@@ -68,34 +68,5 @@ module.exports ={
             })
         }
     },
-    createUserByAdmin:async(req,re)=>{
-        try{
-            const {username,email}=req.body
-        if(!username,email){
-             return res.status(400).json({
-                    success:false,
-                    message:"All fields are required"
-                }) 
-        }
-
-        const createUser = service.createUserByAdmin(username,email)
-         return res.status(200).json({
-                success:true,
-                message:" User created successfully  ",
-                data:createUser
-                
-                
-            })
-
-        }catch(error){
-             console.log(error)
-            return res.status(500).json({
-                success:false,
-                message:("Failed to signup the user "),
-                error:error.message
-            })
-        }
-        
-
-    }
+   
 }
